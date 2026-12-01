@@ -39,15 +39,15 @@ My initial project scope narrowed down to only two private companies, which was 
 
 1. **PRISMA 2020 Evidence Synthesis (Deliverable 4):** Screening across two open scholarly APIs (**Crossref** + **Europe PMC**, single reviewer, without dual-coder kappa) identified **21 tightly scoped, 100% Crossref-verified peer-reviewed studies** (after excluding 4 off-scope records at full-text eligibility); **none of the 21 studies identified in this search** jointly pair Leave-One-Domain-Out (LODO) stress tests with quantitative XAI faithfulness audits.
 2. **Apples-to-Apples Cross-Domain Transfer (Deliverable 5 — Leak-Free `GroupShuffleSplit` by `post_id`):** Pooling official CSVs for internal `GroupShuffleSplit`/LODO comparison (`3,553` segments, `2,929` unique posts; dataset audit notes `21` duplicate texts and `35.4%` with annotator confidence `< 0.8`, retained unpruned; scores are internally comparable rather than directly comparable to Turcan & McKeown's original split). Comparing **per-domain mean In-Domain** vs. **per-domain mean LODO** via paired t-test (`df = 4`):
-   - `TF-IDF + Logistic Regression`: Domain-Mean ID = **0.7331** (Pooled `0.7449`) → LODO = **0.7323 ± 0.0316** (**Paired Δ = `-0.08 pp`, `t = -0.071, p = 0.947`**).
+   - `TF-IDF + Logistic Regression`: Domain-Mean ID = **0.7331** (Pooled `0.7449`) → LODO = **0.7323 ± 0.0316** (**Paired Δ = `-0.08 pp`, 95% CI `[-3.4, +3.2] pp`, `t = -0.071, p = 0.947`**).
    - `TF-IDF + Linear SVM`: Domain-Mean ID = **0.7277** (Pooled `0.7389`) → LODO = **0.7297 ± 0.0290** (**Paired Δ = `+0.20 pp`, `t = +0.224, p = 0.833`**).
-   - `TF-IDF + SVD + MLP`: Domain-Mean ID = **0.7279** (Pooled `0.7375`) → LODO = **0.7111 ± 0.0284** (**Paired Δ = `-1.69 pp`, `t = -1.646, p = 0.175`**).
-   - **Takeaway:** No uniform cross-domain collapse occurs across the five domains; the sole consistent drop across all three model families is **Social** (`~138` test segments per in-domain split: `LogReg -4.13 pp`, `SVM -2.26 pp`, `SVD+MLP -5.55 pp`).
+   - `TF-IDF + SVD + MLP`: Domain-Mean ID = **0.7279** (Pooled `0.7375`) → LODO = **0.7111 ± 0.0284** (**Paired Δ = `-1.69 pp`, `t = -1.646, p = 0.175`**; *sensitive to NumPy/BLAS environment builds*).
+   - **Takeaway:** No statistically significant aggregate drop was detected across the five domains (with `df = 4`, statistical power is low and CIs are wider than the 2 pp threshold, so non-significance does not imply statistical equivalence). Under Deliverable 2's falsifiability criterion (requiring drops `< 2 pp` across *all five* domains), the vulnerability hypothesis is **not refuted**: **Social** (`~138` test segments per in-domain split, SD ≈ `0.043` across seeds) shows a **consistent directional drop** across all three model families (`LogReg -4.13 pp`, `SVM -2.26 pp`, `SVD+MLP -5.55 pp`).
 3. **Ablation Study (`TF-IDF + LogReg`, LODO):** Stronger L2 regularization (`C=0.25`) produced the largest drop in LODO **Macro-F1** (`0.7323 → 0.7101`, `-2.21 pp`), whereas removing English stopwords caused the largest drop in LODO **AUROC** (`0.8286 → 0.8055`, `-2.31 pp`) and the second-largest drop in Macro-F1 (`-1.71 pp`).
 4. **Exploratory XAI Faithfulness Audit (ERASER at `k = 20%`, seed `42`):**
    - `LogReg` (linear weights): Per-sample confidence-normalized Comprehensiveness (`Comp / p_orig`) stays flat (`0.4172` `[0.409, 0.425]` ID → `0.4258` `[0.422, 0.429]` LODO; `p_orig: 0.6601 → 0.6522`).
    - `SVD + MLP` (leave-one-token-out occlusion, `n = 120` ID / `n = 125` LODO): Confidence-normalized Comprehensiveness drops from `0.6551` `[0.629, 0.681]` ID to `0.5166` `[0.479, 0.554]` LODO (`p_orig: 0.7152 → 0.6413`), while remaining well above random baselines.
-   - **Exploratory caveat:** Comparing linear weights on `LogReg` against token occlusion on `SVD+MLP` confounds architecture with explainer and uses a single seed; multi-seed cross-model attribution parity (SHAP / Integrated Gradients) is reserved for future work.
+   - **Exploratory caveat:** Comparing linear weights on `LogReg` against token occlusion on `SVD+MLP` confounds architecture with explainer, uses a single seed, and MLP occlusion magnitudes vary across NumPy/BLAS software environments; multi-seed cross-model attribution parity (SHAP / Integrated Gradients) is reserved for future work.
 
 ---
 
@@ -58,7 +58,7 @@ My initial project scope narrowed down to only two private companies, which was 
    pip install -r 05_Reproducible_Experiment/requirements.txt
    ```
 2. Open [`05_Reproducible_Experiment/Deliverable_5_Dreaddit_Experiment_Nelly_Salazar.ipynb`](05_Reproducible_Experiment/Deliverable_5_Dreaddit_Experiment_Nelly_Salazar.ipynb) inside `05_Reproducible_Experiment/` (with `data/*.csv` present).
-3. Run all cells to regenerate `Deliverable_5_results.json` (including paired t-tests, `p_orig`, normalized Comprehensiveness, and 95% CIs) and both figures end-to-end.
+3. Run all cells to regenerate `Deliverable_5_results.json` and both figures end-to-end. *Reproducibility note: linear models (`LogReg`, `LinearSVM`) reproduce within ±0.001 across environments; `SVD+MLP` is sensitive to underlying NumPy/BLAS builds and stochastic initialization.*
 
 ---
 
