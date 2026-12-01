@@ -1,4 +1,4 @@
-# Pinned environment for exact reproducibility (Python 3.12.16)
+# Pinned environment for reproducibility (linear models ±0.001; MLP sensitive to BLAS/NumPy builds) (Python 3.12.16)
 numpy==2.5.5
 pandas==3.1.1
 scikit-learn==1.9.1
