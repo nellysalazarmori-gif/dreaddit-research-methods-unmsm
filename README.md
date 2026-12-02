@@ -38,6 +38,7 @@ My initial project scope narrowed down to only two private companies, which was 
 | Session | Deliverable | Status | Primary Documents & Artifacts |
 |---|---|---|---|
 | **Session 12** | **Algorithmic Bias Audit Report (UCI Adult Dataset — Before & After Mitigation)** | Completed | [PDF](Session_12_Bias_Audit_Workshop/Session12_Bias_Audit_Report_Adult_Nelly_Salazar.pdf) · [DOCX](Session_12_Bias_Audit_Workshop/Session12_Bias_Audit_Report_Adult_Nelly_Salazar.docx) · [Jupyter Notebook](Session_12_Bias_Audit_Workshop/Session12_Bias_Audit_Adult_Nelly_Salazar.ipynb) · [Before/After Figure](Session_12_Bias_Audit_Workshop/Session12_Adult_Before_After_Nelly.png) |
+| **Session 13** | **Publication Ethics & Scientific Integrity (Retracted Paper Analysis + Signed Personal AI Use Policy + Prompt Log)** | Completed | [PDF](Session_13_Publication_Ethics/Session13_Publication_Ethics_Nelly_Salazar.pdf) · [DOCX](Session_13_Publication_Ethics/Session13_Publication_Ethics_Nelly_Salazar.docx) · [AI Prompt Log (`prompt_log.md`)](prompt_log.md) |
 
 ---
 
