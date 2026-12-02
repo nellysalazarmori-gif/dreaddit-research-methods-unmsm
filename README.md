@@ -33,6 +33,12 @@ My initial project scope narrowed down to only two private companies, which was 
 | **06** | **Reproducibility Audit Report (Turcan & McKeown, 2019)** | Scheduled (Week 14) | *Pending instructor confirmation* |
 | **07** | **Model Card, Datasheet, Bias Audit & Integrity Scorecard** | Scheduled (Week 15) | *Pending instructor confirmation* |
 
+### Unit III — Weekly Workshop Deliverables
+
+| Session | Deliverable | Status | Primary Documents & Artifacts |
+|---|---|---|---|
+| **Session 12** | **Algorithmic Bias Audit Report (UCI Adult Dataset — Before & After Mitigation)** | Completed | [PDF](Session_12_Bias_Audit_Workshop/Session12_Bias_Audit_Report_Adult_Nelly_Salazar.pdf) · [DOCX](Session_12_Bias_Audit_Workshop/Session12_Bias_Audit_Report_Adult_Nelly_Salazar.docx) · [Jupyter Notebook](Session_12_Bias_Audit_Workshop/Session12_Bias_Audit_Adult_Nelly_Salazar.ipynb) · [Before/After Figure](Session_12_Bias_Audit_Workshop/Session12_Adult_Before_After_Nelly.png) |
+
 ---
 
 ## Key Empirical Highlights (Deliverables 4 & 5)
