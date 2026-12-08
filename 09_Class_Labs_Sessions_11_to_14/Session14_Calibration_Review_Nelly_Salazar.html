@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>
+@page { size: A4; margin: 18mm; }
+body { font-family: 'Inter', Arial, sans-serif; color: #0F172A; font-size: 9.8pt; line-height: 1.46; }
+h1 { font-size: 16pt; border-bottom: 2.5px solid #2952FF; padding-bottom: 6px; margin: 0 0 4px 0; }
+.meta { font-size: 8.6pt; color: #475569; margin-bottom: 12px; }
+h2 { font-size: 11.5pt; color: #1D4ED8; margin: 12px 0 5px 0; }
+table { width: 100%; border-collapse: collapse; margin: 6px 0 10px 0; font-size: 8.8pt; }
+th { background: #0F172A; color: #fff; text-align: left; padding: 6px 8px; }
+td { border: 1px solid #CBD5E1; padding: 6px 8px; vertical-align: top; }
+tr:nth-child(even) td { background: #F8FAFC; }
+</style></head><body>
+<h1>Session 14 — Calibration Review (Activity #1: Sepsis Excerpt L1–L9)</h1>
+<div class="meta"><b>Author:</b> Nelly Victoria Salazar Mori · <b>Course:</b> Research Methods &amp; Scientific Integrity in AI (Dr. Loveleen Gaur)</div>
+<h2>1. Five-Criterion Rubric Scores</h2>
+<table>
+<tr><th>Criterion</th><th style="width:10%">Score</th><th>One-Line Justification (Citing Exact Lines L1–L9)</th></tr>
+<tr><td><b>Scientific Rigor (25%)</b></td><td><b>1 / 5</b></td><td>L4 introduces severe target leakage (antibiotic timing &amp; ICU transfer occur after sepsis suspicion), invalidating the 0.92 AUROC (L7) and L8's causal claim.</td></tr>
+<tr><td><b>Ethical Compliance (20%)</b></td><td><b>2 / 5</b></td><td>L9 cites IRB approval, but omits EHR de-identification (L2), consent/waiver, subgroup bias auditing, and patient-safety harms of premature deployment (L8).</td></tr>
+<tr><td><b>Reproducibility Plan (20%)</b></td><td><b>1 / 5</b></td><td>L6 ("appropriate ML", "standard metrics") and L9 ("in Python") omit models, patient-level splits, seeds, library versions, and code/data availability.</td></tr>
+<tr><td><b>Clarity of Writing (20%)</b></td><td><b>2 / 5</b></td><td>L1 and L5 are clear, but L2, L6, and L7 omit sample size, split protocol, named baselines, and metrics, forcing the reader to guess.</td></tr>
+<tr><td><b>Feasibility (15%)</b></td><td><b>3 / 5</b></td><td>Retrospective EHR extraction with IRB (L2, L9) is feasible, but no sample size, timeline, or prospective trial plan supports L8.</td></tr>
+</table>
+<h2>2. Fatal vs. Fixable Issues &amp; Genuine Strength</h2>
+<ul>
+<li><b>Fatal (must redesign):</b> Target leakage in <b>L4</b> (antibiotics &amp; ICU transfer) invalidating <b>L7</b>; unsupported causal mortality &amp; multi-hospital generalization leap in <b>L8</b> from a single site (<b>L2</b>).</li>
+<li><b>Fixable (rewrite/detail):</b> Report cohort N/dates (<b>L2</b>), exact algorithms/patient-level splits/AUPRC/calibration/named baselines (<b>L6–L7</b>), Python versions/seeds/privacy/waiver (<b>L9</b>), and tone down <b>L8</b>.</li>
+<li><b>Genuine Strength:</b> Standardized <b>Sepsis-3</b> outcome definition (<b>L5</b>), clinically relevant physiological/lab predictors (<b>L3</b>), and IRB approval (<b>L9</b>).</li>
+</ul>
+</body></html>

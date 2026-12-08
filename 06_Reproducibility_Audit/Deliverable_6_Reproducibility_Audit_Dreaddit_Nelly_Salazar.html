@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>
+@page { size: A4; margin: 18mm 18mm 18mm 18mm; }
+body { font-family: 'Inter', -apple-system, Arial, sans-serif; color: #0F172A; font-size: 10pt; line-height: 1.48; }
+h1 { font-size: 17pt; margin: 0 0 4px 0; color: #0F172A; border-bottom: 2.5px solid #2952FF; padding-bottom: 6px; }
+.meta { font-size: 8.8pt; color: #475569; margin-bottom: 14px; }
+h2 { font-size: 11.8pt; color: #1D4ED8; margin: 14px 0 6px 0; }
+table { width: 100%; border-collapse: collapse; margin: 8px 0 12px 0; font-size: 8.7pt; }
+th { background: #0F172A; color: #fff; text-align: left; padding: 6px 8px; }
+td { border: 1px solid #CBD5E1; padding: 6px 8px; vertical-align: top; }
+tr:nth-child(even) td { background: #F8FAFC; }
+.badge-red { display:inline-block; background:#FEE2E2; color:#991B1B; font-weight:700; padding:2px 6px; border-radius:4px; }
+.badge-amb { display:inline-block; background:#FEF3C7; color:#92400E; font-weight:700; padding:2px 6px; border-radius:4px; }
+.ref { font-size: 8.5pt; margin: 4px 0; color: #334155; }
+</style></head><body>
+<h1>Deliverable 06 — Reproducibility Audit &amp; Reviewer's Chair Self-Audit</h1>
+<div class="meta"><b>Author:</b> Nelly Victoria Salazar Mori · <b>Program:</b> UNMSM PhD in Deep Tech · <b>Course:</b> Research Methods &amp; Scientific Integrity in AI (Dr. Loveleen Gaur) · <b>December 2026</b></div>
+
+<h2>1. Scope and Audit Objective</h2>
+<p>This report audits the computational and methodological reproducibility of our empirical cross-domain stress detection and XAI faithfulness benchmark on <b>Dreaddit</b> [1]. Part A benchmarks our replication against Turcan &amp; McKeown (2019) [1] and the NeurIPS/JMLR ML Reproducibility Checklist [4]. Part B completes the Session 14 <i>Reviewer's Chair</i> self-audit (seeds/splits, non-independence, statistical power, and three specific, evidence-backed, actionable self-review comments).</p>
+
+<h2>2. Part A — Reproducibility Audit vs. Turcan &amp; McKeown (2019)</h2>
+<table>
+<tr><th style="width:17%">Dimension</th><th style="width:27%">Original Release [1]</th><th style="width:34%">Our Replication (Deliverable 05)</th><th style="width:22%">Verdict</th></tr>
+<tr><td><b>Dataset &amp; Size</b></td><td>3,553 segments from 2,929 Reddit posts across 10 subreddits / 5 domains (52.27% positive).</td><td>Exact public CSVs archived in <code>05_Reproducible_Experiment/data/</code>; audit logs 21 duplicate texts and 35.35% with annotator confidence &lt; 0.8.</td><td>Exact match; data noise transparently logged.</td></tr>
+<tr><td><b>Split Protocol</b></td><td>Fixed 2,838 train / 715 test mixed-domain split.</td><td>Pooled CSVs solely for internal apples-to-apples comparison: post-level <code>GroupShuffleSplit</code> (5 seeds) vs. Leave-One-Domain-Out (LODO, 5 folds).</td><td>Intentional deviation documented; internally comparable.</td></tr>
+<tr><td><b>Environment &amp; Seeds</b></td><td>Paper describes architectures; no pinned lockfile in proceedings.</td><td>Pinned <code>requirements.txt</code>, fixed seeds (<code>42</code>), single notebook regenerating JSON + Figs. 1–2.</td><td>Passes the <i>Stranger Test</i> end-to-end.</td></tr>
+<tr><td><b>Determinism</b></td><td>Neural baselines exhibit stochastic variance.</td><td><code>LogReg</code> &amp; <code>LinearSVM</code> reproduce within &plusmn;0.001 Macro-F1; <code>SVD+MLP</code> varies slightly across NumPy/BLAS builds.</td><td>Linear models strictly stable; MLP variance disclosed.</td></tr>
+</table>
+
+<h2>3. Part B — Session 14 Reviewer's Chair Self-Audit (Slide 35)</h2>
+<table>
+<tr><th style="width:24%">Checklist Question</th><th style="width:58%">Empirical Verification in Our Protocol</th><th style="width:18%">Status</th></tr>
+<tr><td><b>Seeds set &amp; split pinned?</b></td><td>Fixed <code>seed=42</code> plus deterministic 5-seed <code>GroupShuffleSplit</code>; pinned <code>requirements.txt</code>; reproducible notebook and exported <code>Deliverable_5_results.json</code>.</td><td><b>PASS</b></td></tr>
+<tr><td><b>Non-independent data?</b></td><td>Sub-post segments share <code>post_id</code> (3,553 segments / 2,929 posts) and domain/subreddit structure. Grouping strictly by <code>post_id</code> (In-Domain) and domain (LODO) guarantees zero post-level leakage.</td><td><b>PASS</b></td></tr>
+<tr><td><b>Power with real effect &amp; real n?</b></td><td>Paired domain tests have <code>n = 5</code> domains (<code>df = 4</code>). LogReg &Delta; = &minus;0.08 pp (95% CI [&minus;3.4, +3.2] pp, p = 0.947); SVM +0.20 pp (p = 0.833); SVD+MLP &minus;1.69 pp (p = 0.175). Power to detect 2 pp shifts at <code>df = 4</code> is low (&lt; 25%), so non-significance does not imply equivalence.</td><td><b>LOW POWER DISCLOSED</b></td></tr>
+</table>
+
+<h2>4. Three Self-Review Comments (Specific · Evidence · Actionable)</h2>
+<table>
+<tr><th style="width:16%">Label</th><th style="width:44%">Location &amp; Evidence</th><th style="width:40%">Actionable Next Step</th></tr>
+<tr><td><span class="badge-red">FATAL (Scoped Exploratory)</span></td><td><b>D5 Sec. 4 &amp; Fig. 2:</b> <code>LogReg</code> faithfulness uses exact linear weights (0.417 &rarr; 0.426) whereas <code>SVD+MLP</code> uses token occlusion (0.655 &rarr; 0.517, n=120/125, single seed), confounding architecture with explainer.</td><td>Keep XAI explicitly labeled exploratory in course deliverables; adopt a unified explainer (Partition SHAP / occlusion) across all models over &ge;5 seeds in thesis phase.</td></tr>
+<tr><td><span class="badge-amb">FIXABLE</span></td><td><b>D5 Table 2:</b> <code>df = 4</code> yields wide CIs ([&minus;3.4, +3.2] pp) despite consistent Social-domain drops (&minus;2.26 to &minus;5.55 pp across all 3 models).</td><td>Add Leave-One-Subreddit-Out (LOSO, k = 10, <code>df = 9</code>) and 20-seed averaging for <code>SVD+MLP</code>.</td></tr>
+<tr><td><span class="badge-amb">FIXABLE</span></td><td><b>D5 Dataset Audit:</b> 21 duplicate texts and 35.35% segments with annotator confidence &lt; 0.8 retained unpruned.</td><td>Run sensitivity check on deduplicated high-confidence (&ge; 0.8) subset to confirm Social-domain drop is not label noise.</td></tr>
+</table>
+
+<h2>5. References (Verified DOIs)</h2>
+<div class="ref">[1] E. Turcan and K. McKeown, 'Dreaddit: A Reddit dataset for stress analysis in social media,' in Proc. 10th Int. Workshop Health Text Mining Inf. Anal. (LOUHI), Hong Kong, China, Nov. 2019, pp. 97–107. DOI: https://doi.org/10.18653/v1/D19-6213</div><div class="ref">[2] J. DeYoung et al., 'ERASER: A benchmark to evaluate rationalized NLP models,' in Proc. 58th Annu. Meeting Assoc. Comput. Linguist. (ACL), Jul. 2020, pp. 4443–4458. DOI: https://doi.org/10.18653/v1/2020.acl-main.408</div><div class="ref">[3] A. Jacovi and Y. Goldberg, 'Towards faithfully interpretable NLP systems: How should we define and evaluate faithfulness?' in Proc. 58th Annu. Meeting Assoc. Comput. Linguist. (ACL), Jul. 2020, pp. 4198–4205. DOI: https://doi.org/10.18653/v1/2020.acl-main.386</div><div class="ref">[4] J. Pineau et al., 'Improving reproducibility in machine learning research (A report from the NeurIPS 2019 Reproducibility Program),' J. Mach. Learn. Res., vol. 22, no. 164, pp. 1–20, 2021. DOI: https://doi.org/10.5555/3546258.3546422</div>
+</body></html>

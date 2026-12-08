@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>
+@page { size: A4; margin: 17mm 18mm; }
+body { font-family: 'Inter', Arial, sans-serif; color: #0F172A; font-size: 9.5pt; line-height: 1.45; }
+h1 { font-size: 16pt; border-bottom: 2.5px solid #2952FF; padding-bottom: 6px; margin: 0 0 4px 0; color: #0F172A; }
+.meta { font-size: 8.5pt; color: #475569; margin-bottom: 10px; }
+h2 { font-size: 11.2pt; color: #1D4ED8; margin: 11px 0 4px 0; break-after: avoid; page-break-after: avoid; }
+p { margin: 4px 0; text-align: justify; }
+table { width: 100%; border-collapse: collapse; margin: 8px 0 10px 0; font-size: 8.5pt; break-inside: avoid; page-break-inside: avoid; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+th { background: #0F172A; color: #fff; text-align: left; padding: 6px 8px; }
+td { border: 1px solid #CBD5E1; padding: 6px 8px; vertical-align: top; }
+tr:nth-child(even) td { background: #F8FAFC; }
+.v2-box { background: #F8FAFC; border-left: 4px solid #2952FF; padding: 10px 14px; border-radius: 4px; margin-top: 8px; break-inside: avoid; }
+</style></head><body>
+<h1>Deliverable 03 — Research Protocol v2.0 (Living Document)</h1>
+<div class='meta'>Research Methods and Scientific Integrity in AI and Advanced Technologies (Dr. Loveleen Gaur)<br>Student: Nelly Victoria Salazar Mori | UNMSM Doctoral Program in Deep Tech | Updated December 1, 2026 (Living Protocol) · <b>Updated: v2.0 (December 8, 2026)</b></div>
+<h2>1. Title</h2>
+<p>Auditing Cross-Domain Robustness and Post-Hoc Explanation Faithfulness in Machine Learning Models for Psychological Stress Detection from Text</p>
+<h2>2. Abstract</h2>
+<p>Natural language processing (NLP) models are increasingly proposed to support mental-health screening from user-generated text. Although automated interfaces can encourage candid self-disclosure by reducing perceived social judgment, safe deployment requires verifying both whether classifiers generalize beyond their training topics and whether post-hoc explanations faithfully reflect their internal decision logic. This protocol defines a reproducible, post-positivist controlled computational experiment on the public Dreaddit corpus (3,553 labeled segments across five stress domains). Linear and neural classifiers will be compared under in-domain versus leave-one-domain-out (LODO) evaluation across five random seeds (Macro-F1, AUROC), followed by perturbation-based explainable AI (XAI) faithfulness audits measuring comprehensiveness and sufficiency against random baselines.</p>
+<h2>3. Introduction and Problem Statement</h2>
+<p>Text-based artificial intelligence tools are increasingly accessed by individuals and clinicians in mental-health contexts. A key psychological advantage of interacting with an automated system is the perceived absence of social judgment and interpersonal hierarchy compared to a clinical consultation, enabling more candid written expression. Yet taking advantage of this benefit responsibly depends on trusting the machine&#x27;s decision criteria for identifying psychological stress. Existing benchmarks predominantly report in-domain accuracy on pooled splits and rely on visual inspection of highlighted words (human plausibility) rather than testing whether performance collapses under domain shift or whether post-hoc explanations accurately represent the model&#x27;s reasoning.</p>
+<h2>4. Literature Review (Three Core Pillars)</h2>
+<p>Pillar 1 — Text-Based Psychological Stress Detection: Turcan and McKeown (2019) introduced Dreaddit, a multi-domain Reddit corpus of 3,553 annotated text segments spanning abuse, anxiety, financial strain, PTSD, and social relationships, establishing classical and neural baselines for binary stress detection.</p>
+<p>Pillar 2 — Cross-Domain Generalization and Shortcut Learning: NLP classifiers trained on social media frequently exploit domain-specific lexical shortcuts rather than generalizable psychological markers, causing substantial drops in F1 and AUROC when evaluated on unseen communities.</p>
+<p>Pillar 3 — Post-Hoc Explanation Faithfulness in NLP: Jacovi and Goldberg (2020) demonstrated that human plausibility must be strictly separated from algorithmic faithfulness, while DeYoung et al. (2020) formalized perturbation-based faithfulness metrics—comprehensiveness (prediction drop when top rationales are removed) and sufficiency (prediction retention using only top rationales)—as standard evaluation criteria.</p>
+<h2>5. Research Questions and SMART Objectives</h2>
+<p><b>RQ1 (Cross-Domain Robustness):</b> To what extent do linear and neural stress-detection classifiers degrade in Macro-F1 and AUROC under leave-one-domain-out transfer compared to in-domain evaluation across the five Dreaddit domains?</p>
+<p><b>RQ2 (Explanation Faithfulness):</b> To what extent do post-hoc feature attributions satisfy comprehensiveness and sufficiency relative to random baselines, and does faithfulness degrade when models operate out-of-domain?</p>
+<table><thead><tr>
+<th>Objective</th>
+<th>SMART Specification (Specific, Measurable, Achievable, Relevant, Time-Bound)</th>
+</tr></thead><tbody>
+<tr><td>O1 (Baseline)</td><td>Reproduce leak-free in-domain stress classification on Dreaddit (GroupShuffleSplit by post_id) across linear (LogReg, LinearSVM) and neural (SVD+MLP) models over 5 fixed seeds, reporting mean ± SD and 95% CI Macro-F1/AUROC (Phase 1 — Completed Dec 1, 2026).</td></tr>
+<tr><td>O2 (LODO Audit)</td><td>Execute 5-fold leave-one-domain-out (LODO) evaluation across all five Dreaddit domains and compare each held-out domain against its own in-domain baseline to quantify asymmetric transfer drops (Phase 1 — Completed Dec 1, 2026).</td></tr>
+<tr><td>O3 (XAI Faithfulness)</td><td>Compute ERASER comprehensiveness and sufficiency (k = 10%, 20%) for linear weights and non-linear MLP occlusion vs. random baselines in-domain and LODO (Phase 1 — Completed), followed by Reproducibility Audit, Bias Audit, Model Card/Datasheet, and Protocol v2.0 before Week 16 defense (Completed Dec 8, 2026; ready for Dec 13 defense).</td></tr>
+</tbody></table>
+<h2>6. Methodology</h2>
+<p>The study follows a post-positivist controlled computational experiment on the public Dreaddit corpus (3,553 labeled segments from 2,929 unique posts across five domains: Abuse, Anxiety, Financial, PTSD, and Social). Preprocessing fits TF-IDF vectorizers strictly on training folds to prevent vocabulary leakage, and in-domain evaluation uses 5-seed GroupShuffleSplit (80/20) grouped by post_id (seeds: 42, 7, 123, 256, 999) so segments from the same Reddit post never cross train/test splits. Two model families are compared: interpretable linear models (TF-IDF + Logistic Regression and Linear SVM) and a non-linear neural model (TF-IDF + TruncatedSVD + MLP), evaluated under both leak-free in-domain splits (reporting mean, SD, and 95% t-CIs) and 5-fold leave-one-domain-out (LODO) splits against per-domain baselines. Post-hoc explanations are audited quantitatively via ERASER token-deletion (comprehensiveness) and token-retention (sufficiency) metrics at k=10% and k=20% on both linear weights and non-linear leave-one-token-out occlusion (MLP) against random token baselines, supplemented by systematic feature and regularization ablations.</p>
+<h2>7. Ethical Considerations</h2>
+<p>This study conducts secondary analysis on an anonymized, publicly released academic dataset (Dreaddit) and involves no direct recruitment or intervention with human subjects. Strict ethical safeguards for mental-health NLP are enforced: (1) zero attempts to re-identify Reddit users or link posts to external accounts; (2) no verbatim reproduction of sensitive raw user posts in reports or slides (only aggregate statistics or domain-level metrics); raw Dreaddit CSV files are included in the repository solely under the original public academic dataset release (Turcan &amp; McKeown, 2019; LOUHI 2019) to support code reproducibility; (3) alignment with Peru&#x27;s Personal Data Protection Law (Ley N.° 29733) and CONCYTEC scientific integrity standards; and (4) full methodological transparency with portable version-controlled code, fixed random seeds, explicit disclosure of ecological-validity limitations, and an explicit AI-tool usage disclosure statement in Protocol v2.0.</p>
+<h2>8. Expected Results</h2>
+<p>The audit is expected to quantify asymmetric cross-domain degradation (e.g., stronger drops when transferring from financial posts to trauma/PTSD posts), determine whether simpler regularized linear models exhibit smaller domain-shift gaps than higher-capacity neural models, and establish whether post-hoc explanation faithfulness declines alongside predictive accuracy under domain shift.</p>
+<h2>9. Realistic Execution Timeline (Course Completion &amp; Optional Extension) and Budget</h2>
+<table><thead><tr>
+<th>Phase &amp; Dates</th>
+<th>Verifiable Milestones &amp; Status (Course Completion by Dec 12, 2026)</th>
+</tr></thead><tbody>
+<tr><td>Phase 1 (Nov 23 – Nov 30, 2026) — Completed</td><td>Topic update &amp; Method-Fit Matrix (D1–D2), Research Protocol v1.0 (D3), and PRISMA 2020 review &amp; screening log (D4).</td></tr>
+<tr><td>Phase 2 (Dec 1 – Dec 5, 2026) — Completed</td><td>Portable GroupShuffleSplit/LODO/Ablation + Linear &amp; MLP XAI experiment (D5), plus Class Labs (Sessions 11–13).</td></tr>
+<tr><td>Phase 3 (Dec 6 – Dec 9, 2026) — Completed</td><td>Session 14 Calibration Review &amp; Self-Audit, Deliverable 6 (Reproducibility Audit), Deliverable 7 (Model Card, Datasheet, Bias Audit &amp; Integrity Scorecard), and Protocol v2.0.</td></tr>
+<tr><td>Phase 4 (Dec 10 – Dec 12, 2026) — Final Prep</td><td>Final reproducibility check in Google Colab, 5-slide defense deck (2-line snapshot + 193-word Abstract), Q&amp;A rehearsal, and portfolio freeze ahead of the Dec 13, 2026 oral defense.</td></tr>
+<tr><td>Phase 5 (Optional Post-Course — 2027)</td><td>Future extension: fine-tuned Transformer audit (RoBERTa/DeBERTa) and Spanish-language ecological validation under Peruvian clinical/ethical standards.</td></tr>
+</tbody></table>
+<p><b>Budget:</b> Software and data costs are 0 USD (open-source Python, scikit-learn, Hugging Face, public Dreaddit corpus). Optional cloud GPU compute (Google Colab Pro) is budgeted at &lt;= 50 USD if Transformer fine-tuning is expanded.</p>
+<h2>10. References</h2>
+<p>DeYoung, J., Jain, S., Rajani, N. F., Lehman, E., Xiong, C., Socher, R., &amp; Wallace, B. C. (2020). ERASER: A benchmark to evaluate rationalized NLP models. Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics (ACL 2020), 4443–4458. https://doi.org/10.18653/v1/2020.acl-main.408</p>
+<p>Jacovi, A., &amp; Goldberg, Y. (2020). Towards faithfully interpretable NLP systems: How should we define and evaluate faithfulness? Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics (ACL 2020), 4198–4205. https://doi.org/10.18653/v1/2020.acl-main.386</p>
+<p><b>Turcan, E., &amp; McKeown, K. (2019). Dreaddit:</b> A Reddit dataset for stress analysis in social media. Proceedings of the Tenth International Workshop on Health Text Mining and Information Analysis (LOUHI 2019), 97–107. https://doi.org/10.18653/v1/D19-6213</p>
+<div class='v2-box'><h2 style='margin-top:0;'>Version 2.0 — Post-Peer-Review Revision Log (Session 14 Repair Sprint, Dec 2026)</h2>
+<p>Following the Session 14 &#x27;Reviewer&#x27;s Chair&#x27; self-audit (Deliverable 06), this living protocol is updated from v1.0 to v2.0 with four explicit methodological safeguards:</p>
+<p><b>1. Statistical Power &amp; Non-Equivalence (Accept):</b> With n = 5 domains (df = 4), paired t-tests have low power (&lt; 25%) for a 2 pp margin. Protocol v2.0 explicitly distinguishes non-significance from statistical equivalence and schedules Leave-One-Subreddit-Out (LOSO, k = 10, df = 9) plus 20-seed averaging for SVD + MLP in the confirmatory thesis phase.</p>
+<p><b>2. Exploratory XAI Scoping (Clarify):</b> Because Deliverable 05 pairs exact linear weights (LogReg) with token occlusion (SVD + MLP, single seed), Protocol v2.0 formally scopes current ERASER faithfulness audits as exploratory and mandates a unified model-agnostic explainer (Partition SHAP / occlusion across &gt;= 5 seeds) for confirmatory cross-model claims.</p>
+<p><b>3. Dataset Noise Sensitivity Check (Accept):</b> Deliverable 05 audited 21 exact duplicate texts and 35.35% segments with annotator confidence &lt; 0.80. Protocol v2.0 adds a deduplicated high-confidence (&gt;= 0.80) sensitivity check to confirm Social-domain degradation (-2.26 to -5.55 pp) is robust to crowd-labeling noise.</p>
+<p><b>4. Governance &amp; Ethics Closure (Added):</b> Protocol v2.0 integrates Deliverable 07 (Datasheet [Gebru et al., 2021], Model Card [Mitchell et al., 2019], non-clinical prohibited-use guardrail, and zero-verbatim-quote privacy rule).</p></div>
+</body></html>

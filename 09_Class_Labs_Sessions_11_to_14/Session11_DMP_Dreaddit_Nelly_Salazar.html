@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>
+@page { size: A4; margin: 18mm; }
+body { font-family: 'Inter', Arial, sans-serif; color: #0F172A; font-size: 9.8pt; line-height: 1.46; }
+h1 { font-size: 16pt; border-bottom: 2.5px solid #2952FF; padding-bottom: 6px; margin: 0 0 4px 0; }
+.meta { font-size: 8.6pt; color: #475569; margin-bottom: 12px; }
+table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 8.8pt; }
+th { background: #0F172A; color: #fff; text-align: left; padding: 6px 8px; }
+td { border: 1px solid #CBD5E1; padding: 6px 8px; vertical-align: top; }
+tr:nth-child(even) td { background: #F8FAFC; }
+</style></head><body>
+<h1>Session 11 — Data Management Plan (DMP) &amp; Compliance Checklist (Dreaddit)</h1>
+<div class="meta"><b>Author:</b> Nelly Victoria Salazar Mori · <b>Course:</b> Research Methods &amp; Scientific Integrity in AI (Dr. Loveleen Gaur)</div>
+<table>
+<tr><th style="width:26%">DMP Pillar</th><th>Compliance Implementation for Dreaddit Audit</th></tr>
+<tr><td><b>1. Data Source &amp; Licensing</b></td><td>Public peer-reviewed academic dataset: Dreaddit (Turcan &amp; McKeown, 2019; DOI 10.18653/v1/D19-6213). Used exclusively for non-commercial academic reproducibility.</td></tr>
+<tr><td><b>2. Privacy &amp; De-Identification</b></td><td>No personal identifiers collected or linked. Strict <b>zero-verbatim-quote policy</b> across all PDFs, DOCX reports, and slides to prevent reverse-search re-identification of vulnerable Reddit authors.</td></tr>
+<tr><td><b>3. Storage &amp; Version Control</b></td><td>Archived in version-controlled GitHub repository with pinned <code>requirements.txt</code>, deterministic seeds (<code>seed=42</code>), and exported JSON metrics.</td></tr>
+<tr><td><b>4. Legal &amp; Ethical Alignment</b></td><td>Aligned with Peru Law 29733 (D.S. 016-2024-JUS), GDPR research minimization principles, and EU AI Act / ISO/IEC 42001 non-clinical prohibited-use guardrails.</td></tr>
+<tr><td><b>5. Retention &amp; Sharing</b></td><td>Code, PRISMA screening logs, and aggregate metrics openly shareable; raw CSVs retained solely for local notebook replication under original dataset terms.</td></tr>
+</table>
+</body></html>

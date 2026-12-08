@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><style>
+@page { size: A4; margin: 18mm 18mm 18mm 18mm; }
+body { font-family: 'Inter', -apple-system, Arial, sans-serif; color: #0F172A; font-size: 9.8pt; line-height: 1.45; }
+h1 { font-size: 16.5pt; margin: 0 0 4px 0; color: #0F172A; border-bottom: 2.5px solid #2952FF; padding-bottom: 6px; }
+.meta { font-size: 8.6pt; color: #475569; margin-bottom: 12px; }
+h2 { font-size: 11.5pt; color: #1D4ED8; margin: 12px 0 5px 0; }
+table { width: 100%; border-collapse: collapse; margin: 6px 0 10px 0; font-size: 8.5pt; }
+th { background: #0F172A; color: #fff; text-align: left; padding: 5px 8px; }
+td { border: 1px solid #CBD5E1; padding: 5px 8px; vertical-align: top; }
+tr:nth-child(even) td { background: #F8FAFC; }
+.ok { color: #15803D; font-weight: 700; }
+.ref { font-size: 8.4pt; margin: 3px 0; color: #334155; }
+</style></head><body>
+<h1>Deliverable 07 — Model Card, Datasheet, Bias Audit &amp; Integrity Scorecard</h1>
+<div class="meta"><b>Author:</b> Nelly Victoria Salazar Mori · <b>Program:</b> UNMSM PhD in Deep Tech · <b>Course:</b> Research Methods &amp; Scientific Integrity in AI (Dr. Loveleen Gaur) · <b>December 2026</b></div>
+
+<h2>1. Datasheet for Datasets — Dreaddit (Gebru et al., 2021 [2])</h2>
+<table>
+<tr><th style="width:22%">Section</th><th>Audited Details</th></tr>
+<tr><td><b>Motivation &amp; Origin</b></td><td>Columbia University (LOUHI 2019) [1] benchmark for binary psychological stress detection in multi-domain English social media text.</td></tr>
+<tr><td><b>Composition</b></td><td>3,553 segments from 2,929 unique Reddit posts across 10 subreddits / 5 domains (Abuse, Anxiety, Financial, PTSD, Social); 52.27% stress-positive.</td></tr>
+<tr><td><b>Labeling &amp; Quality</b></td><td>Crowdsourced via Amazon Mechanical Turk. Our audit logged 21 duplicate texts and 35.35% segments with annotator confidence &lt; 0.80.</td></tr>
+<tr><td><b>Privacy &amp; Ethics</b></td><td>Public academic release. Zero verbatim user quotes appear in any report or slide; no username linkage or re-identification attempted.</td></tr>
+<tr><td><b>Known Limitations</b></td><td>English-only Reddit demographics; crowd-annotated rather than clinical diagnoses.</td></tr>
+</table>
+
+<h2>2. Model Card — Stress Detection Audit Models (Mitchell et al., 2019 [3])</h2>
+<table>
+<tr><th style="width:22%">Field</th><th>Specification</th></tr>
+<tr><td><b>Models</b></td><td>TF-IDF + Logistic Regression (L2, C=1.0), TF-IDF + Linear SVM, TF-IDF + SVD + MLP vs. Majority Dummy baseline (0.3411 Macro-F1).</td></tr>
+<tr><td><b>Intended Use</b></td><td>Academic cross-domain robustness (LODO) and exploratory XAI faithfulness (ERASER k=20%) auditing.</td></tr>
+<tr><td><b>Prohibited Uses</b></td><td><b>NOT</b> for clinical diagnosis, crisis triage, HR/hiring screening, credit/insurance decisions, or automated profiling (high-risk under EU AI Act / ISO/IEC 42001).</td></tr>
+<tr><td><b>Quantitative Results</b></td><td>LogReg 0.7331 &rarr; 0.7323 (&minus;0.08 pp, p=0.947); LinearSVM 0.7277 &rarr; 0.7297 (+0.20 pp, p=0.833); SVD+MLP 0.7279 &rarr; 0.7111 (&minus;1.69 pp, p=0.175).</td></tr>
+<tr><td><b>XAI Caveat</b></td><td>Normalized Comprehensiveness stable for LogReg (0.417 &rarr; 0.426) but drops for SVD+MLP (0.655 &rarr; 0.517) under LODO shift.</td></tr>
+</table>
+
+<h2>3. Cross-Domain Bias &amp; Disparity Audit</h2>
+<p>Treating the five thematic stress domains as operational subgroups reveals a hidden disparity masked by aggregate averages: the <b>Social</b> domain suffers consistent directional Macro-F1 degradation across all three architectures (LogReg <b>&minus;4.13 pp</b>, LinearSVM <b>&minus;2.26 pp</b>, SVD+MLP <b>&minus;5.55 pp</b>). Deploying aggregate-validated models without subgroup auditing risks systematically under-detecting distress in socially framed narratives.</p>
+
+<h2>4. Scientific Integrity &amp; Governance Scorecard</h2>
+<table>
+<tr><th>Criterion</th><th>Portfolio Evidence</th><th style="width:14%">Status</th></tr>
+<tr><td>PRISMA 2020 Rigor</td><td>21 Crossref-verified studies + full screening log (Deliverable 04).</td><td class="ok">PASS</td></tr>
+<tr><td>Zero Data Leakage</td><td><code>GroupShuffleSplit(groups=post_id)</code> + LODO; train-only fitting.</td><td class="ok">PASS</td></tr>
+<tr><td>Honest Null Reporting</td><td>Non-significant aggregate p-values &amp; low <code>df=4</code> power openly reported.</td><td class="ok">PASS</td></tr>
+<tr><td>Reproducibility</td><td>Pinned <code>requirements.txt</code>, fixed seeds, runnable notebook + JSON.</td><td class="ok">PASS</td></tr>
+<tr><td>Ethics &amp; Publication Integrity</td><td>Zero verbatim quotes; non-clinical scope; COPE/ICMJE (S13); 100% verified DOIs.</td><td class="ok">PASS</td></tr>
+</table>
+
+<h2>5. References (Verified DOIs)</h2>
+<div class="ref">[1] E. Turcan and K. McKeown, 'Dreaddit: A Reddit dataset for stress analysis in social media,' in Proc. LOUHI 2019, pp. 97–107. DOI: https://doi.org/10.18653/v1/D19-6213</div><div class="ref">[2] T. Gebru et al., 'Datasheets for datasets,' Commun. ACM, vol. 64, no. 12, pp. 86–92, Dec. 2021. DOI: https://doi.org/10.1145/3458723</div><div class="ref">[3] M. Mitchell et al., 'Model cards for model reporting,' in Proc. Conf. Fairness, Accountability, Transparency (FAT*), Jan. 2019, pp. 220–229. DOI: https://doi.org/10.1145/3287560.3287596</div><div class="ref">[4] J. DeYoung et al., 'ERASER: A benchmark to evaluate rationalized NLP models,' in Proc. ACL 2020, pp. 4443–4458. DOI: https://doi.org/10.18653/v1/2020.acl-main.408</div>
+</body></html>
