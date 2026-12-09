@@ -14,15 +14,16 @@ tr:nth-child(even) td { background: #F8FAFC; }
 <h2>1. Five-Criterion Rubric Scores</h2>
 <table>
 <tr><th>Criterion</th><th style="width:10%">Score</th><th>One-Line Justification (Citing Exact Lines L1–L9)</th></tr>
-<tr><td><b>Scientific Rigor (25%)</b></td><td><b>1 / 5</b></td><td>L4 introduces severe target leakage (antibiotic timing &amp; ICU transfer occur after sepsis suspicion), invalidating the 0.92 AUROC (L7) and L8's causal claim.</td></tr>
-<tr><td><b>Ethical Compliance (20%)</b></td><td><b>2 / 5</b></td><td>L9 cites IRB approval, but omits EHR de-identification (L2), consent/waiver, subgroup bias auditing, and patient-safety harms of premature deployment (L8).</td></tr>
+<tr><td><b>Scientific Rigor (25%)</b></td><td><b>1 / 5</b></td><td>L4 likely introduces severe target leakage: antibiotic timing &amp; ICU transfer leak if they are recorded after the prediction time (the excerpt does not state it); if so, they invalidate the 0.92 AUROC (L7) and L8's causal claim.</td></tr>
+<tr><td><b>Ethical Compliance (20%)</b></td><td><b>2 / 5</b></td><td>L9 cites IRB approval, but the excerpt does not report EHR de-identification (L2), consent/waiver, subgroup bias auditing, or patient-safety harms of premature deployment (L8). Not reported is not the same as not done.</td></tr>
 <tr><td><b>Reproducibility Plan (20%)</b></td><td><b>1 / 5</b></td><td>L6 ("appropriate ML", "standard metrics") and L9 ("in Python") omit models, patient-level splits, seeds, library versions, and code/data availability.</td></tr>
 <tr><td><b>Clarity of Writing (20%)</b></td><td><b>2 / 5</b></td><td>L1 and L5 are clear, but L2, L6, and L7 omit sample size, split protocol, named baselines, and metrics, forcing the reader to guess.</td></tr>
 <tr><td><b>Feasibility (15%)</b></td><td><b>3 / 5</b></td><td>Retrospective EHR extraction with IRB (L2, L9) is feasible, but no sample size, timeline, or prospective trial plan supports L8.</td></tr>
+<tr><td><b>Weighted total</b></td><td><b>34 / 100</b></td><td>(1&#215;25 + 2&#215;20 + 1&#215;20 + 2&#215;20 + 3&#215;15) / 5 = 34.</td></tr>
 </table>
 <h2>2. Fatal vs. Fixable Issues &amp; Genuine Strength</h2>
 <ul>
-<li><b>Fatal (must redesign):</b> Target leakage in <b>L4</b> (antibiotics &amp; ICU transfer) invalidating <b>L7</b>; unsupported causal mortality &amp; multi-hospital generalization leap in <b>L8</b> from a single site (<b>L2</b>).</li>
+<li><b>Fatal (must redesign):</b> Likely target leakage in <b>L4</b> (antibiotics &amp; ICU transfer, if recorded after the prediction time) invalidating <b>L7</b>; unsupported causal mortality &amp; multi-hospital generalization leap in <b>L8</b> from a single site (<b>L2</b>).</li>
 <li><b>Fixable (rewrite/detail):</b> Report cohort N/dates (<b>L2</b>), exact algorithms/patient-level splits/AUPRC/calibration/named baselines (<b>L6–L7</b>), Python versions/seeds/privacy/waiver (<b>L9</b>), and tone down <b>L8</b>.</li>
 <li><b>Genuine Strength:</b> Standardized <b>Sepsis-3</b> outcome definition (<b>L5</b>), clinically relevant physiological/lab predictors (<b>L3</b>), and IRB approval (<b>L9</b>).</li>
 </ul>

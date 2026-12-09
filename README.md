@@ -67,7 +67,7 @@ My initial project scope narrowed down to only two private companies, which was 
 
 ## AI-Use Disclosure
 
-AI tools were used under the Session 13 AI-use policy; every use, what was kept and how it was verified is recorded in [`prompt_log.md`](prompt_log.md).
+AI tools were used under the Session 13 AI-use policy; every use, what was kept and how it was verified is recorded in [`prompt_log.md`](prompt_log.md). A dated addendum (9 December 2026) in the Session 13 document reconciles the signed declaration with this log.
 
 ---
 
