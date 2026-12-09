@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>Deliverable 2 — Method-Fit Matrix and Methodology Selection</title><style>
+@page { size: A4; margin: 16mm 16mm 16mm 16mm; }
+body { font-family: 'Inter', -apple-system, Arial, sans-serif; color: #0F172A; font-size: 9.6pt; line-height: 1.45; }
+h1 { font-size: 16pt; margin: 0 0 4px 0; color: #0F172A; border-bottom: 2.5px solid #2952FF; padding-bottom: 6px; }
+.meta { font-size: 8.6pt; color: #475569; margin-bottom: 12px; }
+h2 { font-size: 11.4pt; color: #1D4ED8; margin: 13px 0 5px 0; break-after: avoid; }
+h3 { font-size: 10pt; color: #0F172A; margin: 10px 0 4px 0; break-after: avoid; }
+p { margin: 4px 0 7px 0; text-align: justify; }
+table { width: 100%; border-collapse: collapse; margin: 6px 0 10px 0; font-size: 8.3pt; break-inside: auto; table-layout: fixed; }
+td { overflow-wrap: anywhere; }
+tr { break-inside: avoid; }
+th { background: #0F172A; color: #fff; text-align: left; padding: 5px 6px; vertical-align: bottom; }
+td { border: 1px solid #CBD5E1; padding: 4px 6px; vertical-align: top; }
+tr:nth-child(even) td { background: #F8FAFC; }
+code { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 8.2pt; background: #F1F5F9; padding: 0 2px; border-radius: 2px; }
+.note { background: #EFF6FF; border-left: 3px solid #2952FF; padding: 6px 9px; margin: 8px 0; font-size: 8.9pt; }
+.ref { font-size: 8.3pt; margin: 3px 0; color: #334155; padding-left: 18px; text-indent: -18px; text-align: left; }
+ul { margin: 3px 0 8px 0; padding-left: 18px; } li { margin: 2px 0; }
+.pass { color: #15803D; font-weight: 700; }
+.fail { color: #B91C1C; font-weight: 700; }
+.total td { background: #EFF6FF !important; font-weight: 700; }
+</style></head><body>
+<h1>Deliverable 2 — Method-Fit Matrix and Methodology Selection</h1>
+<div class='meta'><b>Research Methods and Scientific Integrity in AI and Advanced Technologies</b> (Dr. Loveleen Gaur) · <b>Student:</b> Nelly Victoria Salazar Mori · <b>Paradigm:</b> Post-Positivism · <b>Methodology:</b> Controlled Computational Experiment · November 29, 2026</div>
+<h2>1. Method-Ready Research Question and Diagnostic Tests</h2>
+<p><b>Central RQ:</b> To what extent do machine learning models for text-based psychological stress detection degrade in predictive performance (Macro-F1 and AUROC) when transferred to unseen Dreaddit domains (leave-one-domain-out), and to what extent do their post-hoc explanations satisfy quantitative faithfulness criteria (comprehensiveness and sufficiency) compared to random attribution baselines?</p>
+<ul>
+<li><b>Verb test:</b> Uses measurable, auditable verbs (quantify degradation, compare, evaluate faithfulness) without asserting unsupported clinical causality.</li>
+<li><b>Unit test:</b> 3,553 labeled text segments across five domains in the public Dreaddit corpus (Turcan &amp; McKeown, 2019), evaluated over five leave-one-domain-out folds and five random seeds across linear and neural model families.</li>
+<li><b>Falsifiability test:</b> The vulnerability hypothesis is refuted if (1) cross-domain Macro-F1 degradation versus in-domain performance is negligible (&lt; 2 percentage points) across all five domains, or (2) post-hoc attributions achieve consistently high comprehensiveness and low sufficiency over random baselines without degrading out-of-domain.</li>
+</ul>
+<h2>2. Candidate Methods Evaluated</h2>
+<ul>
+<li><b>Candidate A (Selected) — Controlled Computational Experiment (LODO + Perturbation XAI Audit):</b> Compares classical linear NLP models (TF-IDF + Logistic Regression/SVM) and neural models under in-domain versus leave-one-domain-out splits across five seeds, coupled with perturbation-based XAI faithfulness metrics (comprehensiveness and sufficiency; DeYoung et al., 2020; Jacovi &amp; Goldberg, 2020).</li>
+<li><b>Candidate B — Standard In-Domain Evaluation + Visual Plausibility Inspection:</b> Trains and tests on random splits pooling all five domains and inspects highlighted words visually for human plausibility. Rejected because random pooling hides domain shift and conflates human plausibility with algorithmic faithfulness.</li>
+<li><b>Candidate C — Qualitative Interview Study with Psychologists on XAI Trust:</b> Shows model outputs to clinicians and interviews them about perceived trust. Eliminated at the epistemological gate (E &lt;= 2): it measures subjective human perception rather than algorithmic domain generalization or mathematical faithfulness.</li>
+</ul>
+<h2>3. Method-Fit Matrix (Scale 1–5; Epistemological Gate: Eliminate if E &lt;= 2)</h2>
+<table>
+<thead>
+<tr>
+<th style='width:20%'>Criterion</th>
+<th style='width:8%'>Weight</th>
+<th style='width:12%'>Cand. A (LODO + XAI)</th>
+<th style='width:12%'>Cand. B (In-Domain)</th>
+<th style='width:12%'>Cand. C (Interviews)</th>
+<th style='width:36%'>One-Line Justification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b>E – Epistemological Fit</b></td><td>30</td><td><b>5</b></td><td>3</td><td class='fail'>2 (FAIL)</td>
+<td>A directly tests domain transfer and true faithfulness; C measures human perception, not algorithmic fidelity.</td>
+</tr>
+<tr>
+<td><b>D – Data Availability</b></td><td>20</td><td><b>5</b></td><td>5</td><td>2</td>
+<td>A and B use the public Dreaddit corpus (3,553 texts, zero private data); C requires clinician recruitment and IRB approval.</td>
+</tr>
+<tr>
+<td><b>F – Feasibility &amp; Bias Control</b></td><td>20</td><td><b>4</b></td><td>3</td><td>2</td>
+<td>A is 100% reproducible with fixed seeds and avoids B's visual bias, though scoped to English Reddit text.</td>
+</tr>
+<tr>
+<td><b>C – Contribution Type</b></td><td>20</td><td><b>5</b></td><td>2</td><td>3</td>
+<td>A yields falsifiable robustness and faithfulness evidence; B repeats a basic 2019 in-domain benchmark.</td>
+</tr>
+<tr>
+<td><b>V – Venue Fit (ACL/EMNLP/JMIR)</b></td><td>10</td><td><b>5</b></td><td>2</td><td>3</td>
+<td>A matches current methodological rigor standards in ACL/EMNLP and health-AI journals.</td>
+</tr>
+<tr>
+<td><b>GATE (E &lt;= 2)</b></td><td>—</td><td class='pass'>PASS</td><td class='pass'>PASS</td><td class='fail'>ELIMINATED</td>
+<td>C fails to answer the computational faithfulness research question.</td>
+</tr>
+<tr class='total'>
+<td>Weighted Total (/100)</td><td>100</td><td>96</td><td>62</td><td>46</td>
+<td>Candidate A is the defended methodology.</td>
+</tr>
+</tbody>
+</table>
+<h2>4. References</h2>
+<div class='ref'>DeYoung, J., Jain, S., Rajani, N. F., Lehman, E., Xiong, C., Socher, R., &amp; Wallace, B. C. (2020). ERASER: A benchmark to evaluate rationalized NLP models. <i>Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics (ACL 2020)</i>, 4443–4458. https://doi.org/10.18653/v1/2020.acl-main.408</div>
+<div class='ref'>Jacovi, A., &amp; Goldberg, Y. (2020). Towards faithfully interpretable NLP systems: How should we define and evaluate faithfulness? <i>Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics (ACL 2020)</i>, 4198–4205. https://doi.org/10.18653/v1/2020.acl-main.386</div>
+<div class='ref'>Turcan, E., &amp; McKeown, K. (2019). Dreaddit: A Reddit dataset for stress analysis in social media. <i>Proceedings of the Tenth International Workshop on Health Text Mining and Information Analysis (LOUHI 2019)</i>, 97–107. https://doi.org/10.18653/v1/D19-6213</div>
+</body></html>
