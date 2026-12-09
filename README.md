@@ -25,7 +25,7 @@ My initial project scope narrowed down to only two private companies, which was 
 
 | # | Deliverable | Status | Primary Documents & Artifacts |
 |---|---|---|---|
-| **01** | **Research Topic, Question & Paradigm** | Completed | [PDF](01_Topic_RQ_Paradigm/Deliverable_1_Dreaddit_Nelly_Salazar.pdf) · [DOCX](01_Topic_RQ_Paradigm/Deliverable_1_Dreaddit_Nelly_Salazar.docx) |
+| **01** | **Research Topic, Question & Paradigm** | Completed (rev. Dec 8) | [PDF](01_Topic_RQ_Paradigm/Deliverable_1_Dreaddit_Nelly_Salazar.pdf) · [DOCX](01_Topic_RQ_Paradigm/Deliverable_1_Dreaddit_Nelly_Salazar.docx) |
 | **02** | **Method-Fit Matrix** | Completed | [PDF](02_Method_Fit_Matrix/Deliverable_2_Method_Fit_Matrix_Dreaddit_Nelly_Salazar.pdf) · [DOCX](02_Method_Fit_Matrix/Deliverable_2_Method_Fit_Matrix_Dreaddit_Nelly_Salazar.docx) |
 | **03** | **Research Protocol v1.0 & v2.0 (Post-Review Living Update)** | Completed (v2.0) | [v2.0 PDF](03_Research_Protocol/Deliverable_3_Research_Protocol_v2.0_Dreaddit_Nelly_Salazar.pdf) · [v2.0 DOCX](03_Research_Protocol/Deliverable_3_Research_Protocol_v2.0_Dreaddit_Nelly_Salazar.docx) · [v1.0 PDF](03_Research_Protocol/Deliverable_3_Research_Protocol_Dreaddit_Nelly_Salazar.pdf) |
 | **04** | **PRISMA 2020 Mini-Review & Gap Analysis** | Completed | [PDF](04_PRISMA_Review_and_Gap_Analysis/Deliverable_4_PRISMA_Review_and_Gap_Analysis_Dreaddit_Nelly_Salazar.pdf) · [DOCX](04_PRISMA_Review_and_Gap_Analysis/Deliverable_4_PRISMA_Review_and_Gap_Analysis_Dreaddit_Nelly_Salazar.docx) · [PRISMA Diagram](04_PRISMA_Review_and_Gap_Analysis/Deliverable_4_PRISMA_2020_Diagram_Dreaddit.png) · [Screening Log (XLSX)](04_PRISMA_Review_and_Gap_Analysis/Deliverable_4_PRISMA_Screening_Log_Dreaddit_Nelly_Salazar.xlsx) · [CSV](04_PRISMA_Review_and_Gap_Analysis/Deliverable_4_PRISMA_Screening_Log_Dreaddit_Nelly_Salazar.csv) |
@@ -35,28 +35,22 @@ My initial project scope narrowed down to only two private companies, which was 
 | **08** | **Final Presentation (2-Line Snapshot + 200-Word Abstract + Backup)** | Completed | [Presentation PDF](08_Final_Presentation_Dec13/Presentacion_Final_Research_Methods_Nelly_Salazar.pdf) · [HTML](08_Final_Presentation_Dec13/Presentacion_Final_Research_Methods_Nelly_Salazar.html) |
 | **09** | **Class Labs Portfolio (Sessions 11–14: DMP, Bias Audit, Ethics, Calibration)** | Completed | [S11 DMP](09_Class_Labs_Sessions_11_to_14/Session11_DMP_Dreaddit_Nelly_Salazar.pdf) · [S12 Bias Audit](09_Class_Labs_Sessions_11_to_14/Session12_Bias_Audit_Report_Adult_Nelly_Salazar.pdf) · [S13 Publication Ethics](09_Class_Labs_Sessions_11_to_14/Session13_Publication_Ethics_Nelly_Salazar.pdf) · [S14 Calibration](09_Class_Labs_Sessions_11_to_14/Session14_Calibration_Review_Nelly_Salazar.pdf) |
 
-### Unit III — Weekly Workshop Deliverables
-
-| Session | Deliverable | Status | Primary Documents & Artifacts |
-|---|---|---|---|
-| **Session 12** | **Algorithmic Bias Audit Report (UCI Adult Dataset — Before & After Mitigation)** | Completed | [PDF](Session_12_Bias_Audit_Workshop/Session12_Bias_Audit_Report_Adult_Nelly_Salazar.pdf) · [DOCX](Session_12_Bias_Audit_Workshop/Session12_Bias_Audit_Report_Adult_Nelly_Salazar.docx) · [Jupyter Notebook](Session_12_Bias_Audit_Workshop/Session12_Bias_Audit_Adult_Nelly_Salazar.ipynb) · [Before/After Figure](Session_12_Bias_Audit_Workshop/Session12_Adult_Before_After_Nelly.png) |
-| **Session 13** | **Publication Ethics & Scientific Integrity (Retracted Paper Analysis + Signed Personal AI Use Policy + Prompt Log)** | Completed | [PDF](Session_13_Publication_Ethics/Session13_Publication_Ethics_Nelly_Salazar.pdf) · [DOCX](Session_13_Publication_Ethics/Session13_Publication_Ethics_Nelly_Salazar.docx) · [AI Prompt Log (`prompt_log.md`)](prompt_log.md) |
-
 ---
 
-## Key Empirical Highlights (Deliverables 4 & 5)
+## Key Empirical Highlights (Deliverables 4 & 5, v4 — December 9, 2026)
 
-1. **PRISMA 2020 Evidence Synthesis (Deliverable 4):** Screening across two open scholarly APIs (**Crossref** + **Europe PMC**, single reviewer, without dual-coder kappa) identified **21 tightly scoped, 100% Crossref-verified peer-reviewed studies** (after excluding 4 off-scope records at full-text eligibility); **none of the 21 studies identified in this search** jointly pair Leave-One-Domain-Out (LODO) stress tests with quantitative XAI faithfulness audits.
-2. **Apples-to-Apples Cross-Domain Transfer (Deliverable 5 — Leak-Free `GroupShuffleSplit` by `post_id`):** Pooling official CSVs for internal `GroupShuffleSplit`/LODO comparison (`3,553` segments, `2,929` unique posts; dataset audit notes `21` duplicate texts and `35.4%` with annotator confidence `< 0.8`, retained unpruned; scores are internally comparable rather than directly comparable to Turcan & McKeown's original split). Comparing **per-domain mean In-Domain** vs. **per-domain mean LODO** via paired t-test (`df = 4`):
-   - `TF-IDF + Logistic Regression`: Domain-Mean ID = **0.7331** (Pooled `0.7449`) → LODO = **0.7323 ± 0.0316** (**Paired Δ = `-0.08 pp`, 95% CI `[-3.4, +3.2] pp`, `t = -0.071, p = 0.947`**).
-   - `TF-IDF + Linear SVM`: Domain-Mean ID = **0.7277** (Pooled `0.7389`) → LODO = **0.7297 ± 0.0290** (**Paired Δ = `+0.20 pp`, `t = +0.224, p = 0.833`**).
-   - `TF-IDF + SVD + MLP`: Domain-Mean ID = **0.7279** (Pooled `0.7375`) → LODO = **0.7111 ± 0.0284** (**Paired Δ = `-1.69 pp`, `t = -1.646, p = 0.175`**; *sensitive to NumPy/BLAS environment builds*).
-   - **Takeaway:** No statistically significant aggregate drop was detected across the five domains (with `df = 4`, statistical power is low and CIs are wider than the 2 pp threshold, so non-significance does not imply statistical equivalence). Under Deliverable 2's falsifiability criterion (requiring drops `< 2 pp` across *all five* domains), the vulnerability hypothesis is **not refuted**: **Social** (`~132` test segments per in-domain split, SD ≈ `0.043` across seeds) shows a **consistent directional drop in both linear models** (`LogReg -4.13 pp`, `SVM -2.26 pp`), while `SVD+MLP` drops `-5.55 pp` in this environment (varying across NumPy/BLAS builds; 20-seed averaging is scheduled for Deliverable 6).
-3. **Ablation Study (`TF-IDF + LogReg`, LODO):** Stronger L2 regularization (`C=0.25`) produced the largest drop in LODO **Macro-F1** (`0.7323 → 0.7101`, `-2.21 pp`), whereas removing English stopwords caused the largest drop in LODO **AUROC** (`0.8286 → 0.8055`, `-2.31 pp`) and the second-largest drop in Macro-F1 (`-1.71 pp`).
-4. **Exploratory XAI Faithfulness Audit (ERASER at `k = 20%`, seed `42`):**
-   - `LogReg` (linear weights): Per-sample confidence-normalized Comprehensiveness (`Comp / p_orig`) stays flat (`0.4172` `[0.409, 0.425]` ID → `0.4258` `[0.422, 0.429]` LODO; `p_orig: 0.6601 → 0.6522`).
-   - `SVD + MLP` (leave-one-token-out occlusion, `n = 120` ID / `n = 125` LODO): Confidence-normalized Comprehensiveness drops from `0.6551` `[0.629, 0.681]` ID to `0.5166` `[0.479, 0.554]` LODO (`p_orig: 0.7152 → 0.6413`), while remaining well above random baselines.
-   - **Exploratory caveat:** Comparing linear weights on `LogReg` against token occlusion on `SVD+MLP` confounds architecture with explainer, uses a single seed, and MLP occlusion magnitudes vary across NumPy/BLAS software environments; multi-seed cross-model attribution parity (SHAP / Integrated Gradients) is reserved for future work.
+1. **PRISMA 2020 Evidence Synthesis (Deliverable 4):** Screening across two open scholarly APIs (**Crossref** + **Europe PMC**, single reviewer, without dual-coder kappa) included **21 studies** (after excluding 4 off-scope records under E6 at full text); **none of the 21 included studies** jointly pairs Leave-One-Domain-Out (LODO) stress tests with quantitative XAI faithfulness audits. Limitations of the search (two databases, ambiguous uses of *faithfulness*, one editorial) are disclosed in Deliverable 4, Section 5.
+2. **Cross-Domain Transfer (Deliverable 5 — leak-free `GroupShuffleSplit` by `post_id`):** Pooling the official CSVs for internal `GroupShuffleSplit`/LODO comparison (`3,553` segments, `2,929` unique posts; the dataset audit notes `21` duplicate texts, 15 of them across different posts, and `35.4%` of segments with annotator confidence `< 0.8`, retained in the main analysis). Linear models use 5 seeds; `SVD+MLP` uses 20. Paired t-test across domains (`df = 4`):
+   - `TF-IDF + Logistic Regression`: Domain-Mean ID = **0.7320** (Pooled `0.7440`) → LODO = **0.7317 ± 0.0319** (**Paired Δ = `-0.03 pp`, `t = -0.028, p = 0.979`**); 95% CI `[-3.1, +3.0] pp`.
+   - `TF-IDF + Linear SVM`: Domain-Mean ID = **0.7270** (Pooled `0.7380`) → LODO = **0.7286 ± 0.0279** (**Paired Δ = `+0.16 pp`, `t = +0.176, p = 0.869`**).
+   - `TF-IDF + SVD + MLP` (20 seeds): Domain-Mean ID = **0.7306** (Pooled `0.7412`) → LODO = **0.7148 ± 0.0171** (**Paired Δ = `-1.58 pp`, `t = -2.187, p = 0.094`**).
+   - **Takeaway:** No statistically significant aggregate drop (power to detect 2 pp ≈ `0.29`–`0.55`, so non-significance does not imply equivalence). Under Deliverable 2's falsifiability criterion (drops `< 2 pp` in *all five* domains) the vulnerability hypothesis is **not refuted**: **Social** drops in all three models (`LogReg -3.79 pp`, `SVM -2.26 pp`, `MLP -2.07 pp`). For the deterministic linear models the drop is stable and persists on a deduplicated high-confidence subset (`LogReg -4.69 pp`); for the MLP its magnitude is seed-sensitive, and its largest drop is in **Financial** (`-4.15 pp`). PTSD improves under LODO for the linear models (`LogReg +2.85 pp`).
+3. **Weak vs. tuned baselines:** Tuning C with `GroupKFold` inside the training data (same budget for both linear models) changes Macro-F1 by ≤ `0.84 pp`; conclusions do not depend on tuning. On the official Turcan & McKeown split, our lexical LogReg baseline reaches Macro-F1 `0.7138`.
+4. **Ablation Study (`TF-IDF + LogReg`, LODO, single configuration):** Stronger L2 regularization (`C=0.25`) produced the largest drop in LODO **Macro-F1** (`0.7317 → 0.7082`, `-2.34 pp`), whereas removing English stopwords caused the largest drop in LODO **AUROC** (`0.8286 → 0.8055`, `-2.31 pp`) and the second-largest drop in Macro-F1 (`-1.86 pp`).
+5. **Exploratory XAI Faithfulness Audit (ERASER at `k = 20%`, seed `42`):**
+   - `LogReg` (linear weights): confidence-normalized Comprehensiveness stays flat (`0.4175` `[0.409, 0.426]` ID → `0.4257` `[0.422, 0.429]` LODO) and Sufficiency stays far below random (`-0.239 → -0.243` vs. `+0.082`).
+   - `SVD + MLP` (leave-one-token-out occlusion, `n = 120` ID / `n = 125` LODO): normalized Comprehensiveness `0.6839` `[0.655, 0.713]` ID → `0.4171` `[0.378, 0.456]` LODO, above random baselines.
+   - **Exploratory caveat:** linear weights vs. token occlusion confounds architecture with explainer and uses a single seed; a unified multi-seed explainer (SHAP / Integrated Gradients) is reserved for the thesis phase.
 
 ---
 
@@ -67,7 +61,11 @@ My initial project scope narrowed down to only two private companies, which was 
    pip install -r 05_Reproducible_Experiment/requirements.txt
    ```
 2. Open [`05_Reproducible_Experiment/Deliverable_5_Dreaddit_Experiment_Nelly_Salazar.ipynb`](05_Reproducible_Experiment/Deliverable_5_Dreaddit_Experiment_Nelly_Salazar.ipynb) inside `05_Reproducible_Experiment/` (with `data/*.csv` present).
-3. Run all cells to regenerate `Deliverable_5_results.json` and both figures end-to-end. *Reproducibility note: linear models (`LogReg`, `LinearSVM`) reproduce within ±0.001 across environments; `SVD+MLP` is sensitive to underlying NumPy/BLAS builds and stochastic initialization.*
+3. Run all cells to regenerate `Deliverable_5_results.json` and both figures end-to-end. *Reproducibility note: the linear models are deterministic and reproduce exactly with the pinned environment (two clean runs produced byte-identical JSON); `SVD+MLP` varies with the random seed, so it is averaged over 20 seeds and its SD is reported.*
+
+## AI-Use Disclosure
+
+AI tools were used under the Session 13 AI-use policy; every use, what was kept and how it was verified is recorded in [`prompt_log.md`](prompt_log.md).
 
 ---
 
