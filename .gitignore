@@ -1,0 +1,3 @@
+# Dreaddit is not redistributed (no licence stated by the authors): run 05_Reproducible_Experiment/get_data.py
+05_Reproducible_Experiment/data/*.csv
+!05_Reproducible_Experiment/data/dreaddit_split_ids.csv

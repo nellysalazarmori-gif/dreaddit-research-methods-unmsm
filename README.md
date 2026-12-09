@@ -17,7 +17,7 @@
 ### Rationale for the Topic Update
 My initial project scope narrowed down to only two private companies, which was insufficient to build and validate a generalizable artifact applicable to other organizations. To maximize methodological rigor and open reproducibility for this course, I transitioned to an empirical audit on the peer-reviewed public benchmark **Dreaddit** (Turcan & McKeown, 2019; **3,553 labeled segments** from **2,929 unique Reddit posts** across five stress domains: *Abuse*, *Anxiety*, *Financial*, *PTSD*, and *Social*; 52.27% stress-positive).
 
-> **Data Licensing & Ethics Note:** Raw Dreaddit CSV files are included in `05_Reproducible_Experiment/data/` solely under the original public academic dataset release (Turcan & McKeown, 2019; LOUHI 2019) to support code reproducibility; zero verbatim raw user posts appear in any report or slide deck.
+> **Data Licensing & Ethics Note:** Dreaddit is distributed by its authors at <https://www.cs.columbia.edu/~eturcan/data/dreaddit.zip> (Turcan & McKeown, 2019). The authors state no licence for the data, and the texts are posts written by Reddit users, so **the raw posts are not redistributed in this repository**. [`05_Reproducible_Experiment/get_data.py`](05_Reproducible_Experiment/get_data.py) downloads the official release and rebuilds the three CSVs used by the notebook in the same row order (`data/dreaddit_split_ids.csv` lists segment ids only); `train_data.csv` and `validation_data.csv` are a split of the official training file, and `test-data.csv` is the official test file. The data are used only for non-commercial academic research, and no verbatim user post appears in any report or slide deck.
 
 ---
 
@@ -40,7 +40,7 @@ My initial project scope narrowed down to only two private companies, which was 
 ## Key Empirical Highlights (Deliverables 4 & 5, v4 — December 9, 2026)
 
 1. **PRISMA 2020 Evidence Synthesis (Deliverable 4):** Crossref + Europe PMC (November 29, 2026) and a search update in Scopus and Semantic Scholar with the same strings (December 9, 2026): 635 records identified, 568 screened, **64 studies included** (single reviewer, without dual-coder kappa; every decision and reason in the screening log). Distribution shift and explanation faithfulness are combined only in general-NLP studies (Firmawan & Darnoto, 2026; Alamri, 2026); **none of the 64 included studies** tests explanation faithfulness under thematic domain shift in stress or mental-health detection. Limitations (update records screened on title/abstract, 4 included records without DOI, ambiguous uses of *faithfulness*) are disclosed in Deliverable 4, Section 5.
-2. **Cross-Domain Transfer (Deliverable 5 — leak-free `GroupShuffleSplit` by `post_id`):** Pooling the official CSVs for internal `GroupShuffleSplit`/LODO comparison (`3,553` segments, `2,929` unique posts; the dataset audit notes `21` duplicate texts, 15 of them across different posts, and `35.4%` of segments with annotator confidence `< 0.8`, retained in the main analysis). Linear models use 5 seeds; `SVD+MLP` uses 20. Paired t-test across domains (`df = 4`):
+2. **Cross-Domain Transfer (Deliverable 5 — leak-free `GroupShuffleSplit` by `post_id`):** Pooling the three CSVs (official release) for internal `GroupShuffleSplit`/LODO comparison (`3,553` segments, `2,929` unique posts; the dataset audit notes `21` duplicate texts, 15 of them across different posts, and `35.4%` of segments with annotator confidence `< 0.8`, retained in the main analysis). Linear models use 5 seeds; `SVD+MLP` uses 20. Paired t-test across domains (`df = 4`):
    - `TF-IDF + Logistic Regression`: Domain-Mean ID = **0.7320** (Pooled `0.7440`) → LODO = **0.7317 ± 0.0319** (**Paired Δ = `-0.03 pp`, `t = -0.028, p = 0.979`**); 95% CI `[-3.1, +3.0] pp`.
    - `TF-IDF + Linear SVM`: Domain-Mean ID = **0.7270** (Pooled `0.7380`) → LODO = **0.7286 ± 0.0279** (**Paired Δ = `+0.16 pp`, `t = +0.176, p = 0.869`**).
    - `TF-IDF + SVD + MLP` (20 seeds): Domain-Mean ID = **0.7306** (Pooled `0.7412`) → LODO = **0.7148 ± 0.0171** (**Paired Δ = `-1.58 pp`, `t = -2.187, p = 0.094`**).
@@ -60,7 +60,7 @@ My initial project scope narrowed down to only two private companies, which was 
    ```bash
    pip install -r 05_Reproducible_Experiment/requirements.txt
    ```
-2. Open [`05_Reproducible_Experiment/Deliverable_5_Dreaddit_Experiment_Nelly_Salazar.ipynb`](05_Reproducible_Experiment/Deliverable_5_Dreaddit_Experiment_Nelly_Salazar.ipynb) inside `05_Reproducible_Experiment/` (with `data/*.csv` present).
+2. Open [`05_Reproducible_Experiment/Deliverable_5_Dreaddit_Experiment_Nelly_Salazar.ipynb`](05_Reproducible_Experiment/Deliverable_5_Dreaddit_Experiment_Nelly_Salazar.ipynb) inside `05_Reproducible_Experiment/`. If `data/*.csv` are missing, the loading cell runs `get_data.py` automatically (or run `python get_data.py` first).
 3. Run all cells to regenerate `Deliverable_5_results.json` and both figures end-to-end. *Reproducibility note: the linear models are deterministic and reproduce exactly with the pinned environment (two clean runs produced byte-identical JSON); `SVD+MLP` varies with the random seed, so it is averaged over 20 seeds and its SD is reported.*
 
 ## AI-Use Disclosure

@@ -12,10 +12,10 @@ tr:nth-child(even) td { background: #F8FAFC; }
 <div class="meta"><b>Author:</b> Nelly Victoria Salazar Mori · <b>Course:</b> Research Methods &amp; Scientific Integrity in AI (Dr. Loveleen Gaur)</div>
 <table>
 <tr><th style="width:26%">DMP Pillar</th><th>Compliance Implementation for Dreaddit Audit</th></tr>
-<tr><td><b>1. Data Source &amp; Licensing</b></td><td>Public peer-reviewed academic dataset: Dreaddit (Turcan &amp; McKeown, 2019; DOI 10.18653/v1/D19-6213). Used exclusively for non-commercial academic reproducibility; the release terms of the original authors are to be cited before any further redistribution.</td></tr>
+<tr><td><b>1. Data Source &amp; Licensing</b></td><td>Public peer-reviewed academic dataset: Dreaddit (Turcan &amp; McKeown, 2019; DOI 10.18653/v1/D19-6213). Obtained from the authors&#8217; official release (cs.columbia.edu/~eturcan/data/dreaddit.zip). No licence is stated for the data, and the texts are posts by Reddit users, so use is limited to non-commercial academic research and the raw posts are not redistributed.</td></tr>
 <tr><td><b>2. Privacy &amp; De-Identification</b></td><td>No personal identifiers collected or linked. Strict <b>zero-verbatim-quote policy</b> across all PDFs, DOCX reports, and slides to prevent reverse-search re-identification of vulnerable Reddit authors.</td></tr>
 <tr><td><b>3. Storage &amp; Version Control</b></td><td>Archived in version-controlled GitHub repository with pinned <code>requirements.txt</code>, fixed seeds (5 for linear models, 20 for the MLP, 42 for the XAI audit), and exported JSON metrics.</td></tr>
 <tr><td><b>4. Legal &amp; Ethical Alignment</b></td><td>Aligned with Peru Law 29733 (D.S. 016-2024-JUS), GDPR research minimization principles, and non-clinical prohibited-use guardrails (EU AI Act risk categories, managed under an ISO/IEC 42001 AI management system).</td></tr>
-<tr><td><b>5. Retention &amp; Sharing</b></td><td>Code, PRISMA screening logs, and aggregate metrics openly shareable; the three original CSVs are included in the repository only so that the notebook runs end-to-end, under the original dataset release terms; no derived or re-identifying data is added.</td></tr>
+<tr><td><b>5. Retention &amp; Sharing</b></td><td>Code, PRISMA screening logs, and aggregate metrics openly shareable; the raw Dreaddit CSVs are not stored in the public repository: <code>get_data.py</code> downloads the official release and rebuilds them (only numeric segment ids are kept); no derived or re-identifying data is added.</td></tr>
 </table>
 </body></html>
